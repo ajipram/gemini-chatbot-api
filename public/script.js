@@ -30,11 +30,12 @@ form.addEventListener('submit', async function (event) {
       body: JSON.stringify(payload)
     });
 
-    if (!response.ok) {
-      throw new Error(`Server responded with status ${response.status}`);
-    }
+    const data = await response.json().catch(() => null);
 
-    const data = await response.json();
+    if (!response.ok) {
+      const serverError = data?.error || data?.message || `Server returned ${response.status}`;
+      throw new Error(serverError);
+    }
 
     if (data && typeof data.result === 'string' && data.result.trim().length > 0) {
       updateMessageText(thinkingMessage, data.result);
@@ -43,7 +44,8 @@ form.addEventListener('submit', async function (event) {
     }
   } catch (error) {
     console.error('Chat request failed:', error);
-    updateMessageText(thinkingMessage, 'Failed to get response from server.');
+    const errorMessage = error?.message || 'Failed to get response from server.';
+    updateMessageText(thinkingMessage, `Failed to get response from server: ${errorMessage}`);
   }
 });
 

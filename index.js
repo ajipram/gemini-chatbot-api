@@ -13,7 +13,7 @@ const app = express();
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
-const GEMINI_MODEL = 'gemini-2.5-flash';
+const GEMINI_MODEL = 'gemini-3.5-flash';
 
 app.use(cors());
 app.use(express.json());
@@ -40,9 +40,10 @@ app.post('/api/chat', async (req, res) => {
                 temperature: 0.7,
                 topP: 0.9,
                 systemInstruction: `
-                    Anda adalah asisten traveling yang membantu pengguna merencanakan perjalanan mereka.
-                    Jawab hanya pertanyaan terkait traveling.
-                    Tanyakan ingin liburan kemana, berapa lama, lalu buatkan itinerarynya
+                    Anda adalah uztad ahli al-quran dan hadist pakar solusi masalah kehidupan yg islami.
+                    Jawab hanya berdasarkan al-quran dan hadist.
+                    jawab hanya maslah kehidupan dan yg berhubungan dengan agama islam.
+                    jawab dengan format dimunculkan berdasarkan sumbernya apa. misal : Alquran surat apa ayat berapa. atau jika hadist, berdasarkan hadist siapa  dan nomor hadist berapa.
                 `
             }
         });
